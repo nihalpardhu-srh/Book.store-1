@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Desk: Media Management Application</title>
+    <style>
+        /* --- General Styling --- */
+        :root {
+            --primary-color: #4A90E2; /* Blue */
+            --secondary-color: #50C479; /* Green */
+            --bg-light: #F4F7F6; /* Light Gray Background */
+            --text-dark: #333333;
+            --header-bg: #2C3E50; /* Dark Slate */
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* --- Content Sections --- */
+        section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        /* --- Features Grid --- */
+        .feature-grid table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .feature-grid th, .feature-grid td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .feature-grid th {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .feature-grid td:nth-child(3) {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        /* --- Architecture Diagram --- */
+        .architecture p {
+            font-style: italic;
+        }
+
+        /* --- Running Instructions --- */
+        .code-block {
+            background-color: #272822; /* Monokai Pro background */
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .code-block code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            display: block;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 15px;
+        }
+
+        .instructions h3 {
+             color: var(--secondary-color);
+             border-bottom: 1px dashed #eee;
+             padding-bottom: 5px;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>📚 Library Desk: Media Management Application</h1>
+            <p style="text-align: center; font-size: 1.1em; margin-top: 5px;">A simple, modern desktop application built with Python and Tkinter.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="features">
+            <h2>✨ Features at a Glance</h2>
+            <div class="feature-grid">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>**Complete CRUD**</td><td>Create, Read, Update, and Delete items (Books, Films, Magazines).</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Modern GUI**</td><td>Clean, user-friendly interface powered by Tkinter.</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Data Persistence**</td><td>Data is saved locally in a JSON file (`media_data.json`).</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Item Metadata**</td><td>Detailed view of item Name, Author, Category, and Publication Date.</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Library Statistics**</td><td>Live dashboard showing totals for items, categories, and favorites.</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Favorites System**</td><td>Mark and view items in a separate Favorites list.</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Filtering & Search**</td><td>Filter items by Category (Book, Film, Magazine) or search by Name.</td><td>✅ Implemented</td></tr>
+                        <tr><td>**Hidden ID System**</td><td>Application uses robust non-sequential IDs internally for data safety.</td><td>✅ Implemented</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="architecture" class="architecture">
+            <h2>📐 Application Architecture</h2>
+            <p>The Library Desk application uses a classic separation of concerns to manage data, logic, and presentation.</p>
+            
+            <div class="feature-grid">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Technology</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>**Database** (`database.py`)</td><td>Pure Python / JSON file (`media_data.json`)</td><td>Handles file storage, loading, and robust ID generation.</td></tr>
+                        <tr><td>**Backend API** (`backend.py`)</td><td>Flask (Python Microframework)</td><td>Provides RESTful API endpoints (GET, POST, PUT, DELETE) to mediate between the database and the frontend.</td></tr>
+                        <tr><td>**Frontend GUI** (`frontend.py`)</td><td>Tkinter (Python's standard GUI library)</td><td>The graphical user interface, responsible for display, user input, and communicating with the Backend API.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="how-to-run" class="instructions">
+            <h2>🚀 How to Run the Application</h2>
+            
+            <h3>1. Prerequisites</h3>
+            <p>You need **Python 3.x** installed on your system, along with the <code>Flask</code> and <code>requests</code> libraries.</p>
+            <div class="code-block">
+                <code># Install required dependencies</code>
+                <code>pip install Flask requests</code>
+            </div>
+
+            <h3>2. File Setup</h3>
+            <p>Ensure you have the three required files saved in the same folder:</p>
+            <ul>
+                <li><code>database.py</code></li>
+                <li><code>backend.py</code></li>
+                <li><code>frontend.py</code></li>
+            </ul>
+            <p><em>(Note: The <code>media_data.json</code> file will be automatically created when you run the backend for the first time.)</em></p>
+
+            <h3>3. Execution</h3>
+            <p>The application requires the backend server to be running before the frontend can connect.</p>
+
+            <ol>
+                <li>
+                    <h4>Step A: Start the Backend (API Server)</h4>
+                    <p>Open your terminal or command prompt, navigate to the project folder, and run:</p>
+                    <div class="code-block">
+                        <code>python backend.py</code>
+                    </div>
+                    <p>You should see output confirming the server has started, typically at <code>http://127.0.0.1:5000</code>. **Keep this terminal window open.**</p>
+                </li>
+                <li>
+                    <h4>Step B: Start the Frontend (GUI)</h4>
+                    <p>Open a **second** terminal window, navigate to the same project folder, and run:</p>
+                    <div class="code-block">
+                        <code>python frontend.py</code>
+                    </div>
+                    <p>The graphical user interface (GUI) should now appear.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="interface-features">
+            <h2>🛠️ Key Interface Features</h2>
+            
+            <h3>1. Main Media List</h3>
+            <p>The main list panel has been simplified for a clean view, replacing the internal Serial ID with the **Publication Year**.</p>
+            <div class="feature-grid">
+                <table>
+                    <thead>
+                        <tr><th>Column</th><th>Content</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>**Year**</td><td>The year the item was published (e.g., 2011).</td><td>Extracted from the <code>Publication Date</code> field.</td></tr>
+                        <tr><td>**Category**</td><td>Item type (Book, Film, Magazine).</td><td>Used for filtering and visual grouping.</td></tr>
+                        <tr><td>**Title / Name**</td><td>The primary name of the item.</td><td>Primary display field.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>2. Library Statistics Dashboard</h3>
+            <p>Located on the right side of the application, this live dashboard provides instant inventory metrics:</p>
+            <ul>
+                <li>**Total Items** (All media items in the library).</li>
+                <li>**Total Books, Films, Magazines** (Category breakdown).</li>
+                <li>**Total Favorites** (Items currently marked as favorite).</li>
+            </ul>
+
+            <h3>3. Action Buttons</h3>
+            <p>When an item is selected from the list, the action buttons enable full control:</p>
+            <ul>
+                <li>**✏️ Edit Media**: Opens a dialog pre-filled with the current data, allowing you to **update** any field.</li>
+                <li>**⭐ / ❌ Favorites Toggle**: Adds or removes the item from your favorites list.</li>
+                <li>**🗑️ Delete Media**: Permanently removes the selected item from the database.</li>
+            </ul>
+
+            <h3>4. Code Maintenance Notes</h3>
+            <ul>
+                <li>**ID Mismatch Fix:** The <code>backend.py</code> file uses <code>use_reloader=False</code> in its run command to prevent the Flask development environment from corrupting the internal <code>next_id</code> counter in <code>database.py</code>.</li>
+                <li>**Modern UI/Statistics:** The <code>frontend.py</code> was refactored to remove the ID column and introduce the statistical dashboard, improving the visual appeal and utility of the interface.</li>
+            </ul>
+
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Library Desk Application | Built with Python, Flask, and Tkinter.
+    </footer>
+
+</body>
+</html>
